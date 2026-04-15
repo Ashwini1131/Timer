@@ -1,0 +1,20 @@
+import Timer from "./Timer.js";
+import UI from "./UI.js";
+
+const ui = new UI();
+
+const timer = new Timer(
+  (seconds) => ui.updateTime(seconds),
+  (mode) => ui.updateMode(mode)
+);
+document.getElementById("start").addEventListener("click", () => {
+  timer.start();
+});
+document.getElementById("pause").addEventListener("click", () => {
+  timer.pause();
+});
+document.getElementById("reset").addEventListener("click", () => {
+  timer.reset();
+});
+ui.updateMode("Work");
+ui.updateTime(25 * 60);
